@@ -56,6 +56,8 @@
   border: 3px solid transparent;
   border-radius: 4px;
   overflow: hidden;
+  /* Shows the tile while the CDN image is still loading on a slow connection. */
+  background: var(--join-surface);
   cursor: pointer;
 }
 .avatarOption img { width: 100%; height: 100%; object-fit: cover; display: block; }

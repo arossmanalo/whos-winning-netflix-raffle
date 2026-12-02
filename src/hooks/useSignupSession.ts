@@ -17,11 +17,11 @@ interface StoredSession extends SignupSession {
   drawnIds: string[];
 }
 
-// Kept for the tab's lifetime so a refresh mid-event keeps the code on screen
+// Kept until "End sign-up" so a refresh, closed tab or crash mid-event keeps the code
 // and keeps drawn winners out of the pool.
 export function loadStoredSession(): StoredSession | null {
   try {
-    const stored = sessionStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) return null;
     const parsed: unknown = JSON.parse(stored);
     if (
@@ -43,8 +43,8 @@ export function loadStoredSession(): StoredSession | null {
 
 function storeSession(session: StoredSession | null) {
   try {
-    if (session) sessionStorage.setItem(STORAGE_KEY, JSON.stringify(session));
-    else sessionStorage.removeItem(STORAGE_KEY);
+    if (session) localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    else localStorage.removeItem(STORAGE_KEY);
   } catch {
     // Without storage the session still works until the tab reloads.
   }

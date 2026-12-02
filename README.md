@@ -83,7 +83,7 @@ Participants scan a QR code, type their name, pick a Netflix-style profile pictu
 ### One-time setup
 1. Create a free project at [supabase.com](https://supabase.com).
 2. In the project's **SQL Editor**, run the whole of [supabase/schema.sql](supabase/schema.sql). It is safe to re-run.
-3. Copy `.env.example` to `.env.local` and fill in both values from **Project Settings → API** (the Project URL and the `anon` public key). Restart `npm run dev`.
+3. Copy `.env.example` to `.env.local` and fill in both values from the project's API settings: the Project URL, and the public client key (labelled `anon` or "publishable" depending on the dashboard version, never the `service_role` or secret key). Restart `npm run dev`.
 4. Deploy the site so phones can reach it, for example on [Vercel](https://vercel.com): import the GitHub repo, add the same two `VITE_SUPABASE_*` environment variables, and deploy. A QR code that points to `localhost` cannot be opened by phones; the raffle screen warns about this.
 
 The `anon` key is meant to be public. The tables have row level security on and no policies, so the key can only call the functions in `schema.sql`: phones can join or edit their own entry, and listing or removing entries needs the host's secret token.
@@ -104,7 +104,7 @@ Limits: one entry per phone (signing up again edits it), names up to 40 characte
 Unidirectional data flow. View state (`'setup' | 'raffle'`) and `SessionConfig` are held in [App.tsx](file:///c:/Users/User/Desktop/lock_in/JPCS/whos-winning-netflix-raffle/src/App.tsx). Once transitioned, all raffle state mutations (active pool, undo stack, phases) are managed inside the [useRaffle.ts](file:///c:/Users/User/Desktop/lock_in/JPCS/whos-winning-netflix-raffle/src/hooks/useRaffle.ts) custom hook. Components are purely presentational and re-render based on hook outputs.
 
 ### Persistence
-Manual mode keeps nothing across page reloads: refreshing starts fresh. QR sign-up is the exception. Sign-ups are stored in Supabase, the host tab keeps its session code, host token and drawn winners in `sessionStorage` so a refresh mid-event does not orphan everyone who already scanned, and each phone keeps a random device id in `localStorage` so it holds one entry.
+Manual mode keeps nothing across page reloads: refreshing starts fresh. QR sign-up is the exception. Sign-ups are stored in Supabase, the host browser keeps its session code, host token and drawn winners in `localStorage` until **End sign-up**, so a refresh, closed tab or crash mid-event does not orphan everyone who already scanned, and each phone keeps a random device id in `localStorage` so it holds one entry.
 
 ### Performance & Web Audio API
 - **Animation Loop:** Cursor positions and timings are driven via `requestAnimationFrame` using a React `ref` to prevent excessive React render thrashing.

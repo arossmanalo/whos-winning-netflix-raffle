@@ -51,3 +51,10 @@
 .hideButton:focus-visible,
 .showButton:focus-visible { outline: 3px solid #f2c879; outline-offset: 4px; }
 .showButton { flex-shrink: 0; align-self: flex-start; padding-inline: 4px; }
+
+/* Narrow screens stack the panel above the grid, so keep it short. */
+@media (max-width: 800px) {
+  .panel { flex-direction: row; align-items: center; width: auto; }
+  .qrTile { width: 120px; }
+  .row .qrTile { width: 120px; }
+}
